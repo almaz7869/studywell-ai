@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#10120f" />
+  <meta name="description" content="A calm, practical AI study partner powered by Gemini." />
+  <title>Studywell — your AI study partner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Studywell home"><span class="brand-mark">s</span><span>studywell</span></a>
+      <button class="new-chat" id="new-chat"><span class="plus">＋</span> New conversation <kbd>⌘ K</kbd></button>
+      <p class="nav-label">YOUR SPACE</p>
+      <nav class="nav-list">
+        <button class="nav-item selected" aria-current="page"><span class="nav-icon">◷</span> Study partner</button>
+        <button class="nav-item" id="save-chat"><span class="nav-icon">↧</span> Save conversation</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note">
+        <span class="note-icon">✳</span>
+        <div><strong>A little progress adds up.</strong><p>One good question is a great place to start.</p></div>
+      </div>
+      <button class="profile" id="open-settings"><span class="avatar">S</span><span class="profile-copy"><strong>Studywell AI</strong><small id="key-status">Set up your free key</small></span><span class="profile-dots">···</span></button>
+    </aside>
+
+    <main class="main-area" id="home">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="slash">/</span><strong>Study partner</strong></div>
+        <div class="top-actions"><span class="model-badge"><span class="status-dot"></span> Gemini Flash</span><button class="settings-button" id="settings-button" aria-label="API settings" title="API settings">⚙</button></div>
+      </header>
+
+      <section class="conversation" id="conversation" aria-live="polite" aria-label="Conversation">
+        <div class="welcome" id="welcome">
+          <div class="hero-orb" aria-hidden="true"><span>✳</span><i></i><b></b></div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL STUDY PARTNER</div>
+          <h1>Curiosity looks<br />good on you<span class="period">.</span></h1>
+          <p class="welcome-copy">Big question or tiny detail, start anywhere.<br class="desktop-break" /> We'll figure it out together.</p>
+          <div class="prompt-grid" aria-label="Starter prompts">
+            <button class="prompt-card" data-prompt="Explain a difficult topic I'm learning in a simple way, then check what I understood."><span class="prompt-icon peach">◇</span><span><strong>Make it make sense</strong><small>Break down a tricky topic</small></span><b class="card-arrow">↗</b></button>
+            <button class="prompt-card" data-prompt="Help me build a realistic study plan for this week. Ask what you need to know first."><span class="prompt-icon green">▤</span><span><strong>Make a study plan</strong><small>Turn goals into small steps</small></span><b class="card-arrow">↗</b></button>
+            <button class="prompt-card" data-prompt="Quiz me on a topic I choose. Ask one question at a time and give me a hint if I get stuck."><span class="prompt-icon lilac">✧</span><span><strong>Quiz me</strong><small>Practice one question at a time</small></span><b class="card-arrow">↗</b></button>
+            <button class="prompt-card" data-prompt="Teach me an interesting, surprising fact about something in science, history, or art."><span class="prompt-icon yellow">⌁</span><span><strong>Surprise me</strong><small>Follow a new curiosity</small></span><b class="card-arrow">↗</b></button>
+          </div>
+        </div>
+      </section>
+
+      <div class="composer-wrap">
+        <form class="composer" id="chat-form">
+          <textarea id="message-input" rows="1" maxlength="6000" placeholder="Ask anything you’re curious about…" aria-label="Your message"></textarea>
+          <div class="composer-bottom"><span class="composer-hint"><span>↵</span> for new line</span><button class="send-button" id="send-button" type="submit" aria-label="Send message"><span>Send</span><b>↑</b></button></div>
+        </form>
+        <p class="disclaimer">Studywell can make mistakes. Check important information with a trusted source.</p>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="settings-dialog" class="settings-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Close settings">×</button></form>
+    <div class="dialog-orb">✳</div>
+    <p class="dialog-eyebrow">QUICK SETUP</p>
+    <h2>Bring your own<br />Gemini key<span class="period">.</span></h2>
+    <p class="dialog-copy">A free key connects Studywell to Gemini Flash. It stays in this browser tab and is sent directly to Google when you chat.</p>
+    <label for="api-key">Google AI Studio API key</label>
+    <div class="key-field"><input type="password" id="api-key" placeholder="Paste your API key" autocomplete="off" spellcheck="false" /><button type="button" id="toggle-key" aria-label="Show key">Show</button></div>
+    <p class="key-help">Get a free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio ↗</a></p>
+    <button class="save-key" id="save-key" type="button">Save for this tab <span>→</span></button>
+    <button class="remove-key" id="remove-key" type="button">Clear saved key</button>
+    <p class="privacy-note">Your key is never added to this project or sent to its owner.</p>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
